@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2b">
+  <meta name="description" content="Finde Apps, Plugins und Skills für ChatGPT und Codex anhand deiner Aufgabe.">
+  <title>Erweiterungsfinder · ChatGPT und Codex</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#finden">Zur Suche springen</a>
+  <header class="masthead">
+    <div class="shell header-layout">
+      <a class="brand" href="/" aria-label="Erweiterungsfinder Startseite"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Erweiterungsfinder</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#finden" data-finder aria-current="location">Suche</a>
+        <a href="#ergebnisse" data-catalog>Katalog</a>
+        <a href="#integration">API &amp; MCP</a>
+        <a href="#quellen">Quellen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="finden" aria-labelledby="main-title">
+      <div class="shell hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow"><span aria-hidden="true"></span> ChatGPT &amp; Codex</p>
+          <h1 id="main-title">Was möchtest du<br>machen?</h1>
+          <p class="hero-description">Beschreibe deine Aufgabe. Finde passende Apps, Plugins und Skills mit belegten Funktionen und Installationswegen.</p>
+        </div>
+        <div class="hero-graphic" aria-hidden="true">
+          <div class="wire horizontal"></div><div class="wire vertical"></div>
+          <div class="wire branch first"></div><div class="wire branch second"></div><div class="wire branch third"></div>
+          <div class="node main-node"><i></i><i></i><i></i><i></i></div>
+          <span class="node node-app">▦</span><span class="node node-plugin">◇</span><span class="node node-skill">≡</span>
+          <span class="node-dot dot-a"></span><span class="node-dot dot-b"></span><span class="node-dot dot-c"></span>
+        </div>
+        <form class="search-panel" id="search-form" role="search" aria-label="Erweiterungen finden">
+          <div class="searchline">
+            <label class="sr-only" for="query">Was möchtest du machen?</label>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="query" name="q" type="search" maxlength="360" placeholder="z. B. E-Mails finden und eine Antwort entwerfen" autocomplete="off">
+            <button type="submit" class="button main-action">Erweiterungen finden</button>
+          </div>
+          <div class="examples" aria-label="Suchbeispiele">
+            <button type="button" class="chip" data-example="E-Mails finden und eine Antwort entwerfen" data-platform="work">E-Mails bearbeiten</button>
+            <button type="button" class="chip" data-example="Browser-Regressionsprüfungen für meine Website automatisieren" data-platform="codex">Web-App im Browser testen</button>
+            <button type="button" class="chip" data-example="Die Architektur meiner App planen und in Aufgaben aufteilen" data-platform="codex">App planen</button>
+            <button type="button" class="chip" data-example="Agent Skills finden und für Codex installieren" data-platform="codex">Skills finden</button>
+          </div>
+          <div class="filters">
+            <label>Plattform<select id="platform" name="platform"><option value="all">Alle Plattformen</option><option value="chatgpt">ChatGPT</option><option value="work">ChatGPT Work</option><option value="codex">Codex CLI</option><option value="desktop">Codex Desktop</option><option value="vscode">VS Code</option><option value="cloud">Codex Cloud</option></select></label>
+            <label>Installation<select id="route" name="route"><option value="all">Alle Installationswege</option><option value="direct">Direkt installierbar</option><option value="github">Über GitHub verfügbar</option><option value="other">Anderer Installationsweg</option><option value="unknown">Nicht verifiziert</option></select></label>
+            <label>Erweiterung<select id="type" name="type"><option value="all">Alle Typen</option><option value="app">Apps</option><option value="plugin">Plugins</option><option value="skill">Skills</option></select></label>
+            <label class="catalog-filter" id="evidence-field">Nachweis<select id="evidence" name="evidence"><option value="all">Alle Nachweise</option><option value="verified">Funktion belegt</option><option value="catalog">Katalognachweis</option><option value="metadata">Nur Metadaten</option></select></label>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="shell results-section" id="ergebnisse" aria-labelledby="result-title">
+      <div class="section-top">
+        <div><h2 id="result-title">Katalog entdecken</h2><p id="result-subtitle" class="muted">Apps, Plugins und Skills nach Plattform und Installationsweg filtern.</p></div>
+        <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+      </div>
+      <div id="result-error" role="alert" hidden></div>
+      <div id="recommendations" class="recommendations"></div>
+      <div id="combination" hidden></div>
+      <div id="unverified" hidden></div>
+      <div class="section-top alternative-heading" id="alternative-heading" hidden><h3 id="alternative-title">Weitere passende Optionen</h3></div>
+      <div id="results" class="result-grid" aria-busy="true">
+        <p class="muted">Katalog wird geladen …</p>
+      </div>
+      <div class="pagination" id="pagination" hidden>
+        <button class="button light" id="previous" type="button">Zurück</button><span id="pagination-label"></span><button class="button light" id="next" type="button">Weiter</button>
+      </div>
+    </section>
+
+
+    <section class="info-section" id="integration" aria-labelledby="integration-title">
+      <div class="shell">
+        <div class="section-top"><div><h2 id="integration-title">Im Assistenten suchen</h2><p class="muted">Website, JSON-API und MCP verwenden denselben Katalog und dieselbe Rangfolge.</p></div></div>
+        <div class="info-grid">
+          <article class="info-card"><h3>ChatGPT</h3><p>Die öffentliche Ausgabe enthält keine ChatGPT-Anbindung. Für die eigene Einrichtung gelten die offiziellen Anforderungen an MCP-Server.</p><a href="https://developers.openai.com/plugins/deploy/connect-chatgpt" target="_blank" rel="noopener noreferrer">Offizielle ChatGPT-Einrichtung</a></article>
+          <article class="info-card"><h3>Codex und VS Code</h3><p>Für kompatible lokale Clients steht <code>/mcp</code> als JSON-HTTP-Endpunkt bereit. Füge die Server-URL in der MCP-Konfiguration hinzu.</p><a href="https://learn.chatgpt.com/docs/extend/mcp" target="_blank" rel="noopener noreferrer">Offizielle Codex-Einrichtung</a></article>
+          <article class="info-card"><h3>JSON-API</h3><p><code>GET /api/search</code> akzeptiert <code>q</code>, <code>platform</code>, <code>route</code>, <code>type</code>, <code>lang</code>, <code>limit</code> und <code>offset</code>. Mit <code>GET /api/entry?id=…</code> erhältst du alle Installationswege und Quellen eines Treffers.</p><a href="/api/search?q=Agent+Skills+finden&amp;platform=codex&amp;limit=3" target="_blank" rel="noopener noreferrer">Beispielantwort öffnen</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell sources-section" id="quellen" aria-labelledby="sources-title">
+      <div class="section-top"><div><h2 id="sources-title">Quellen und Aktualität</h2><p id="source-summary" class="muted"></p></div><a class="source-json" href="/api/sources" target="_blank" rel="noopener noreferrer">Quellen als JSON</a></div>
+      <p class="muted methodology">Diese öffentliche Ausgabe enthält eine kuratierte Auswahl mit Links zur Originaldokumentation. Private, lokale und nicht gelistete Erweiterungen liegen außerhalb dieser Bestandsaufnahme. Die Suche bewertet Aufgabenabdeckung, bestätigte Plattform, Einrichtungsaufwand und Installationsweg. Bei ähnlich geeigneten Treffern erhält ein direkter Link Vorrang. Die Liste ist nicht vollständig und prüft nicht, was auf deinem Gerät installiert ist.</p>
+      <details class="source-details"><summary>Geprüfte Verzeichnisse und GitHub-Repositories</summary><div id="source-list"></div></details>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell"><span>Erweiterungsfinder</span><a href="#finden">Zur Suche</a></div></footer>
+  <dialog id="entry-dialog" aria-labelledby="detail-title">
+    <div class="dialog-body">
+      <button type="button" id="dialog-close" class="close" aria-label="Details schließen">×</button>
+      <div id="detail-content"><h2 id="detail-title">Eintrag</h2></div>
+    </div>
+  </dialog>
+  <noscript><p class="shell">Die Website braucht JavaScript. Der Katalog ist außerdem unter <a href="/api/catalog">/api/catalog</a> abrufbar.</p></noscript>
+</body>
+</html>
